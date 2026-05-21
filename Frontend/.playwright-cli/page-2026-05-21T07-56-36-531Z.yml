@@ -1,0 +1,89 @@
+- generic [ref=e2]:
+    - navigation [ref=e3]:
+        - link "JinitaimeiMusic" [ref=e4] [cursor=pointer]:
+            - /url: /
+            - text: JinitaimeiMusic
+        - list [ref=e6]:
+            - listitem [ref=e7]:
+                - link "Library" [ref=e8] [cursor=pointer]:
+                    - /url: /library
+            - listitem [ref=e9]:
+                - link "Rooms" [ref=e10] [cursor=pointer]:
+                    - /url: /rooms
+            - listitem [ref=e11]:
+                - link "Playlists" [ref=e12] [cursor=pointer]:
+                    - /url: /playlists
+        - generic [ref=e13]:
+            - generic [ref=e14]:
+                - button "EN" [ref=e15] [cursor=pointer]
+                - button "中文" [ref=e16] [cursor=pointer]
+            - button "Toggle light/dark mode" [ref=e17] [cursor=pointer]:
+                - generic [ref=e18]: 🌙
+            - button "Login" [ref=e19] [cursor=pointer]
+    - generic [ref=e20]:
+        - generic [ref=e22]:
+            - generic [ref=e23]: Real-time Music — Live Now
+            - heading "Music that moves with your friends" [level=1] [ref=e25]:
+                - text: Music that moves
+                - text: with your friends
+            - paragraph [ref=e26]: Lightweight, instant, and synchronised. Listen together with songs from Spotify or YouTube — no setup, no friction.
+            - generic [ref=e27]:
+                - button "Start Listening Together →" [ref=e28] [cursor=pointer]
+                - button "See how it works" [ref=e29] [cursor=pointer]:
+                    - img [ref=e30]
+                    - text: See how it works
+            - generic [ref=e33]:
+                - generic [ref=e34]: Works with
+                - generic [ref=e35]:
+                    - img [ref=e36]
+                    - text: Spotify
+                - generic [ref=e39]:
+                    - img [ref=e40]
+                    - text: YouTube
+        - generic [ref=e43]:
+            - generic [ref=e44]: 🎵 Let's vibe together!
+            - img "JinitaimeiMusic mascot" [ref=e45]
+    - generic [ref=e46]:
+        - generic [ref=e47]:
+            - generic [ref=e48]: Why JinitaimeiMusic
+            - heading "Built for the way you actually listen" [level=2] [ref=e49]
+        - generic [ref=e50]:
+            - generic [ref=e51]:
+                - generic [ref=e52]: 🎧
+                - generic [ref=e53]: Real-time sync
+                - generic [ref=e54]: Every beat, perfectly in time. Our sync engine keeps everyone in the room on the exact same millisecond — no drift, no lag.
+            - generic [ref=e68]:
+                - generic [ref=e69]: ⚡
+                - generic [ref=e70]: Featherlight
+                - generic [ref=e71]: No bloat, no electron, no hundred-megabyte install. JinitaimeiMusic is tiny by design — loads instantly on any connection.
+            - generic [ref=e72]:
+                - generic [ref=e73]:
+                    - generic [ref=e74]: 🔗
+                    - generic [ref=e75]: Your music, your platforms
+                    - generic [ref=e76]: Already using Spotify or YouTube? Just connect and go. We pull your playlists, your library, your history — so you can share what you already love.
+                    - generic [ref=e77]:
+                        - generic [ref=e78]: No re-upload needed
+                        - generic [ref=e79]: Playlist sync
+                        - generic [ref=e80]: Queue sharing
+                - generic [ref=e81]:
+                    - generic [ref=e82]:
+                        - img [ref=e84]
+                        - generic [ref=e87]:
+                            - generic [ref=e88]: Spotify
+                            - generic [ref=e89]: Stream from your full library
+                        - generic [ref=e90]: Live
+                    - generic [ref=e91]:
+                        - img [ref=e93]
+                        - generic [ref=e96]:
+                            - generic [ref=e97]: YouTube
+                            - generic [ref=e98]: Any video, any playlist
+                        - generic [ref=e99]: Live
+    - generic [ref=e100]:
+        - heading "Ready to listen together?" [level=2] [ref=e101]:
+            - text: Ready to listen
+            - text: together?
+        - paragraph [ref=e102]: Drop a link. Share a room. Hit play — together.
+        - button "Start Listening Now →" [ref=e104] [cursor=pointer]
+    - contentinfo [ref=e105]:
+        - generic [ref=e106]: JinitaimeiMusic
+        - generic [ref=e108]: Made with 🎵 for music lovers everywhere
