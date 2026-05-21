@@ -720,48 +720,83 @@ nav {
 .features-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: 28px;
     margin-top: 56px;
 }
 
 .feat-card {
-    background: var(--card-bg);
+    background: rgba(255, 255, 255, 0.035);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 24px;
     padding: 36px;
-    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     opacity: 0;
     transform: translateY(28px);
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(20px);
 }
 
 .feat-card::before {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: var(--radius);
+    border-radius: 24px;
     opacity: 0;
     transition: opacity 0.4s;
+    pointer-events: none;
 }
 
 .feat-card.accent-v::before {
-    background: radial-gradient(circle at top left, oklch(65% 0.28 278 / 0.08) 0%, transparent 60%);
+    background: radial-gradient(circle at top left, oklch(65% 0.28 278 / 0.12) 0%, transparent 60%);
 }
 
 .feat-card.accent-c::before {
-    background: radial-gradient(circle at top left, oklch(72% 0.22 196 / 0.08) 0%, transparent 60%);
+    background: radial-gradient(circle at top left, oklch(72% 0.22 196 / 0.12) 0%, transparent 60%);
 }
 
-.feat-card:hover {
-    border-color: rgba(127, 127, 127, 0.2);
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-4px);
+.feat-card.fc1:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+    background: rgba(168, 85, 247, 0.05);
+    transform: translateY(-8px) rotate(-1.5deg) scale(1.025);
+    box-shadow: 0 20px 40px oklch(65% 0.28 278 / 0.15), 0 0 30px oklch(65% 0.28 278 / 0.08);
 }
 
-:root.light .feat-card:hover {
-    border-color: rgba(0, 0, 0, 0.12);
-    background: rgba(255, 255, 255, 0.9);
+.feat-card.fc2:hover {
+    border-color: rgba(0, 210, 200, 0.4);
+    background: rgba(0, 210, 200, 0.04);
+    transform: translateY(-8px) rotate(1.5deg) scale(1.025);
+    box-shadow: 0 20px 40px oklch(72% 0.22 196 / 0.15), 0 0 30px oklch(72% 0.22 196 / 0.08);
+}
+
+.feat-card.fc3:hover {
+    border-color: rgba(168, 85, 247, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-6px) rotate(-0.5deg) scale(1.01);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px oklch(65% 0.28 278 / 0.08);
+}
+
+:root.light .feat-card {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+:root.light .feat-card.fc1:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: oklch(65% 0.28 278 / 0.5);
+    box-shadow: 0 20px 40px oklch(65% 0.28 278 / 0.12);
+}
+
+:root.light .feat-card.fc2:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: oklch(72% 0.22 196 / 0.5);
+    box-shadow: 0 20px 40px oklch(72% 0.22 196 / 0.12);
+}
+
+:root.light .feat-card.fc3:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: oklch(65% 0.28 278 / 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
 }
 
 .feat-card:hover::before {
@@ -770,26 +805,39 @@ nav {
 
 .feat-card.visible {
     opacity: 1;
-    transform: none;
+    transform: none !important; /* Overridden only on initialization scroll, but hover transitions are fully active after */
+}
+
+/* Ensure intersection observer transition is smooth and doesn't conflict with hover */
+.feat-card.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .feat-card.large {
     grid-column: span 2;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 0.9fr;
     gap: 48px;
     align-items: center;
+}
+
+.card-visual-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
 }
 
 .feat-icon {
     width: 48px;
     height: 48px;
-    border-radius: 12px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 24px;
     font-size: 22px;
+    margin-bottom: 0; /* aligned inside card-visual-header */
 }
 
 .feat-icon.violet {
@@ -804,10 +852,10 @@ nav {
 
 .feat-card-title {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     color: var(--fg);
 }
 
@@ -816,6 +864,105 @@ nav {
     color: var(--fg-muted);
     line-height: 1.65;
     font-weight: 300;
+}
+
+/* Real-time active live equalizer */
+.live-equalizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+}
+
+.live-equalizer span {
+    display: block;
+    width: 3px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: eq-pulse 0.8s ease-in-out infinite alternate;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.live-equalizer span:nth-child(1) { animation-duration: 0.65s; animation-delay: 0.1s; }
+.live-equalizer span:nth-child(2) { animation-duration: 0.85s; animation-delay: 0.3s; }
+.live-equalizer span:nth-child(3) { animation-duration: 0.55s; animation-delay: 0.0s; }
+.live-equalizer span:nth-child(4) { animation-duration: 0.75s; animation-delay: 0.4s; }
+.live-equalizer span:nth-child(5) { animation-duration: 0.70s; animation-delay: 0.2s; }
+
+.feat-card.fc1:hover .live-equalizer span {
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan-glow);
+}
+
+@keyframes eq-pulse {
+    0% { height: 4px; }
+    100% { height: 22px; }
+}
+
+/* Low-latency rings widget */
+.latency-wave {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 36px;
+}
+
+.latency-badge {
+    background: oklch(72% 0.22 196 / 0.12);
+    border: 1px solid oklch(72% 0.22 196 / 0.25);
+    color: var(--cyan);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.05em;
+    box-shadow: 0 0 16px var(--cyan-glow);
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.feat-card.fc2:hover .latency-badge {
+    background: var(--cyan);
+    color: #09090e;
+    box-shadow: 0 0 24px var(--cyan);
+}
+
+.latency-ring {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cyan-glow);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.latency-ring.ring-1 {
+    animation: ring-expand 2s infinite linear;
+}
+
+.latency-ring.ring-2 {
+    animation: ring-expand 2s infinite linear 1s;
+}
+
+@keyframes ring-expand {
+    0% {
+        width: 32px;
+        height: 32px;
+        opacity: 0.9;
+    }
+    100% {
+        width: 76px;
+        height: 76px;
+        opacity: 0;
+    }
 }
 
 /* mini waveform inside card */
@@ -899,41 +1046,70 @@ nav {
 .platform-pills {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .platform-pill {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 14px 20px;
-    border-radius: 12px;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 18px;
     border: 1px solid var(--border);
-    background: var(--card-bg);
+    background: rgba(255, 255, 255, 0.02);
     font-size: 14px;
     font-weight: 500;
     color: var(--fg);
-    transition: border-color 0.2s, background 0.2s;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
 }
 
 .platform-pill:hover {
-    border-color: rgba(127, 127, 127, 0.2);
-    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-3px) scale(1.015);
 }
 
-:root.light .platform-pill:hover {
-    background: rgba(0, 0, 0, 0.04);
+/* Spotify brand custom hover effects */
+.platform-pill:has(.spotify):hover {
+    border-color: rgba(29, 185, 84, 0.45);
+    background: rgba(29, 185, 84, 0.04);
+    box-shadow: 0 10px 30px rgba(29, 185, 84, 0.08);
+}
+
+/* YouTube brand custom hover effects */
+.platform-pill:has(.youtube):hover {
+    border-color: rgba(255, 0, 0, 0.35);
+    background: rgba(255, 0, 0, 0.03);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.08);
+}
+
+:root.light .platform-pill {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+:root.light .platform-pill:has(.spotify):hover {
+    background: rgba(29, 185, 84, 0.06);
+    box-shadow: 0 10px 30px rgba(29, 185, 84, 0.1);
+}
+
+:root.light .platform-pill:has(.youtube):hover {
+    background: rgba(255, 0, 0, 0.04);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.08);
 }
 
 .pill-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: 18px;
     flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.platform-pill:hover .pill-icon {
+    transform: scale(1.1) rotate(5deg);
 }
 
 .pill-icon.spotify {
@@ -944,26 +1120,57 @@ nav {
     background: rgba(255, 0, 0, 0.12);
 }
 
+.pill-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--fg);
+}
+
 .pill-desc {
     font-size: 12px;
     color: var(--fg-muted);
     font-weight: 300;
-    margin-top: 1px;
+    margin-top: 2px;
 }
 
 .pill-status {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-size: 11px;
-    background: rgba(29, 185, 84, 0.15);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(29, 185, 84, 0.12);
     color: #1db954;
     border-radius: 100px;
-    padding: 3px 10px;
-    font-weight: 500;
+    padding: 4px 10px;
 }
 
 .pill-status-red {
-    background: rgba(255, 0, 0, 0.12);
-    color: #ff4444;
+    background: rgba(255, 59, 48, 0.12);
+    color: #ff3b30;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+    animation: dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.35;
+        transform: scale(0.75);
+    }
 }
 
 /* ── CTA SECTION ── */

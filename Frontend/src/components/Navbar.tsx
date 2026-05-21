@@ -91,7 +91,10 @@ export default function Navbar() {
                 </Show>
 
                 <Show when='signed-in'>
-                    <UserButton/>
+                    <div className="nav-user-pill">
+                        <span className="nav-username">{displayname}</span>
+                        <UserButton/>
+                    </div>
                 </Show>
             </div>
         </nav>

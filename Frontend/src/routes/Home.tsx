@@ -180,14 +180,30 @@ export default function Home() {
 
                     {/* Real-time sync card */}
                     <div className="feat-card accent-v fc1">
-                        <div className="feat-icon violet">🎧</div>
+                        <div className="card-visual-header">
+                            <div className="feat-icon violet">🎧</div>
+                            <div className="live-equalizer">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
                         <div className="feat-card-title">{t('features.realtime.title')}</div>
                         <div className="feat-card-desc">{t('features.realtime.desc')}</div>
                     </div>
 
                     {/* Featherlight card */}
                     <div className="feat-card accent-c fc2">
-                        <div className="feat-icon cyan">⚡</div>
+                        <div className="card-visual-header">
+                            <div className="feat-icon cyan">⚡</div>
+                            <div className="latency-wave">
+                                <span className="latency-ring ring-1"></span>
+                                <span className="latency-ring ring-2"></span>
+                                <span className="latency-badge">12ms</span>
+                            </div>
+                        </div>
                         <div className="feat-card-title">{t('features.light.title')}</div>
                         <div className="feat-card-desc">{t('features.light.desc')}</div>
                     </div>
@@ -209,21 +225,27 @@ export default function Home() {
                                 <div className="pill-icon spotify">
                                     <SpotifyIcon size={18}/>
                                 </div>
-                                <div>
-                                    <div>Spotify</div>
+                                <div style={{flexGrow: 1}}>
+                                    <div className="pill-name">Spotify</div>
                                     <div className="pill-desc">{t('features.integrations.spotifyDesc')}</div>
                                 </div>
-                                <div className="pill-status">Live</div>
+                                <div className="pill-status">
+                                    <span className="pulse-dot"></span>
+                                    Live
+                                </div>
                             </div>
                             <div className="platform-pill">
                                 <div className="pill-icon youtube">
                                     <YouTubeIcon size={20}/>
                                 </div>
-                                <div>
-                                    <div>YouTube</div>
+                                <div style={{flexGrow: 1}}>
+                                    <div className="pill-name">YouTube</div>
                                     <div className="pill-desc">{t('features.integrations.youtubeDesc')}</div>
                                 </div>
-                                <div className="pill-status pill-status-red">Live</div>
+                                <div className="pill-status pill-status-red">
+                                    <span className="pulse-dot"></span>
+                                    Live
+                                </div>
                             </div>
                         </div>
                     </div>
